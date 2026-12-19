@@ -202,7 +202,6 @@ collections:
             fields:
               - { name: show, label: "Show on website", widget: boolean, default: false, hint: "Shows or hides the special panel" }
               - { name: title, label: "Heading", widget: string, required: false, hint: "e.g. Christmas Opening Times" }
-              - { name: image, label: "Background picture (optional)", widget: image, required: false, hint: "Fills the panel behind the text, and is darkened so the times are easy to read. A wide picture works best. Leave empty for a plain black panel." }
               - name: times
                 label: "Special days and hours"
                 label_singular: row
@@ -212,6 +211,7 @@ collections:
                 fields:
                   - { name: days, label: "Day(s)", widget: string, hint: "e.g. Christmas Day" }
                   - { name: hours, label: "Hours", widget: text, hint: "Press Return for each new line, e.g. food times" }
+              - { name: image, label: "Background picture (optional)", widget: image, required: false, hint: "Fills the panel behind the text, and is darkened so the times are easy to read. A wide picture works best. Leave empty for a plain black panel." }
 
   - name: news
     label: News
