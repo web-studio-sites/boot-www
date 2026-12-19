@@ -181,27 +181,36 @@ collections:
         label: Opening times
         file: src/content/opening/opening.json
         fields:
-          - { name: openingTimesShow, label: "Show the normal opening times panels", widget: boolean, default: true, hint: "Both of them: the orange panel and the one at the bottom of the homepage" }
-          - name: openingTimes
-            label: "Normal opening times"
-            label_singular: row
-            widget: list
-            summary: "{{days}}"
+          - name: normal
+            label: "NORMAL OPENING TIMES"
+            widget: object
+            hint: "The usual weekly hours: the orange panel and the one at the bottom of the homepage"
             fields:
-              - { name: days, label: "Day(s)", widget: string, hint: "e.g. Monday & Tuesday" }
-              - { name: hours, label: "Hours", widget: text, hint: "Press Return for each new line, e.g. food times" }
-          - { name: specialTimesShow, label: "Show the special opening times panel", widget: boolean, default: false, hint: "A separate black panel on the homepage, above the normal opening times, e.g. for Christmas" }
-          - { name: specialTimesTitle, label: "Special opening times: heading", widget: string, required: false, hint: "e.g. Christmas Opening Times" }
-          - name: specialTimes
-            label: "Special opening times"
-            label_singular: row
-            widget: list
-            required: false
-            summary: "{{days}}"
-            hint: "Only shown when the special panel is switched on above"
+              - { name: show, label: "Show on website", widget: boolean, default: true, hint: "Shows or hides both normal panels" }
+              - name: times
+                label: "Normal days and hours"
+                label_singular: row
+                widget: list
+                summary: "{{days}}"
+                fields:
+                  - { name: days, label: "Day(s)", widget: string, hint: "e.g. Monday & Tuesday" }
+                  - { name: hours, label: "Hours", widget: text, hint: "Press Return for each new line, e.g. food times" }
+          - name: special
+            label: "SPECIAL OPENING TIMES"
+            widget: object
+            hint: "For Christmas, bank holidays and so on: a separate black panel on the homepage, above the normal times"
             fields:
-              - { name: days, label: "Day(s)", widget: string, hint: "e.g. Christmas Day" }
-              - { name: hours, label: "Hours", widget: text, hint: "Press Return for each new line, e.g. food times" }
+              - { name: show, label: "Show on website", widget: boolean, default: false, hint: "Shows or hides the special panel" }
+              - { name: title, label: "Heading", widget: string, required: false, hint: "e.g. Christmas Opening Times" }
+              - name: times
+                label: "Special days and hours"
+                label_singular: row
+                widget: list
+                required: false
+                summary: "{{days}}"
+                fields:
+                  - { name: days, label: "Day(s)", widget: string, hint: "e.g. Christmas Day" }
+                  - { name: hours, label: "Hours", widget: text, hint: "Press Return for each new line, e.g. food times" }
 
   - name: news
     label: News
