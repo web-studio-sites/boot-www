@@ -258,6 +258,24 @@
   font-weight: 700;
 }
 
+/* The special times can have a photo behind them, darkened for the text. */
+.opening-times--photo {
+  position: relative;
+  z-index: 0;
+  padding-block: var(--space-7);
+  background-position: center;
+  background-size: cover;
+}
+
+.opening-times--photo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-dark);
+  opacity: 0.6;
+}
+
 /* ---------- Upcoming events ---------- */
 
 .events h2 {
