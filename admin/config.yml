@@ -239,6 +239,19 @@ collections:
             fields:
               - { name: days, label: "Day(s)", widget: string, hint: "e.g. Monday & Tuesday" }
               - { name: hours, label: "Hours", widget: text, hint: "Press Return for each new line, e.g. food times" }
+          - { name: openingTimesShow, label: "Show the Normal Opening Times panel", widget: boolean, default: true, hint: "The orange panel on the homepage. The panel at the bottom of the homepage always shows." }
+          - { name: specialTimesShow, label: "Show the special opening times panel", widget: boolean, default: false, hint: "A separate black panel on the homepage, above the normal opening times, e.g. for Christmas" }
+          - { name: specialTimesTitle, label: "Special opening times: heading", widget: string, required: false, hint: "e.g. Christmas Opening Times" }
+          - name: specialTimes
+            label: "Special opening times"
+            label_singular: row
+            widget: list
+            required: false
+            summary: "{{days}}"
+            hint: "Only shown when the special panel is switched on above"
+            fields:
+              - { name: days, label: "Day(s)", widget: string, hint: "e.g. Christmas Day" }
+              - { name: hours, label: "Hours", widget: text, hint: "Press Return for each new line, e.g. food times" }
           - { name: awardImage, label: "Footer award logo", widget: image, required: false, hint: "Bottom of every page. A white logo shows best on the dark footer." }
           - { name: awardAlt, label: "Footer award logo description", widget: string, required: false }
           - { name: awardUrl, label: "Footer award logo link (optional)", widget: string, required: false }
