@@ -239,7 +239,7 @@ collections:
             fields:
               - { name: days, label: "Day(s)", widget: string, hint: "e.g. Monday & Tuesday" }
               - { name: hours, label: "Hours", widget: text, hint: "Press Return for each new line, e.g. food times" }
-          - { name: openingTimesShow, label: "Show the Normal Opening Times panel", widget: boolean, default: true, hint: "The orange panel on the homepage. The panel at the bottom of the homepage always shows." }
+          - { name: openingTimesShow, label: "Show the normal opening times panels", widget: boolean, default: true, hint: "Both of them: the orange panel and the one at the bottom of the homepage" }
           - { name: specialTimesShow, label: "Show the special opening times panel", widget: boolean, default: false, hint: "A separate black panel on the homepage, above the normal opening times, e.g. for Christmas" }
           - { name: specialTimesTitle, label: "Special opening times: heading", widget: string, required: false, hint: "e.g. Christmas Opening Times" }
           - name: specialTimes
