@@ -399,9 +399,9 @@ function livePreview(route) {
 }
 
 // One per Sveltia folder collection (news, legal), or per file in a file
-// collection (the pages; "site" in Site settings and "events" in Upcoming
-// events, which both preview the homepage). Each name must also be listed
+// collection (the pages; "site" in Site settings, "events" in Upcoming events
+// and "opening" in Opening times, which preview the homepage). Each name must also be listed
 // in TYPES in src/preview/render.astro.
-['home', 'food', 'drinks', 'walks', 'gallery', 'newspage', 'news', 'legal', 'site', 'events'].forEach((name) => {
+['home', 'food', 'drinks', 'walks', 'gallery', 'newspage', 'news', 'legal', 'site', 'events', 'opening'].forEach((name) => {
   CMS.registerPreviewTemplate(name, livePreview(`/preview/${name}`));
 });
